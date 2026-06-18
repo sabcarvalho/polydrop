@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bc4liwcmqpmit"]
+
+[ext_resource type="Script" uid="uid://tibanhs4u3xo" path="res://scripts/piece.gd" id="1_3cg1b"]
+[ext_resource type="Texture2D" uid="uid://bvbyxqekd214g" path="res://assets/triangle.svg" id="1_k7i3s"]
+[ext_resource type="AudioStream" uid="uid://if48juey1x67" path="res://assets/fall.wav" id="3_r0taa"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_n20bo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n20bo"]
+radius = 112.4
+
+[node name="Triangle" type="RigidBody2D" unique_id=2096486172]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_n20bo")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_3cg1b")
+tipo_peca = "triangulo"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=568494530]
+scale = Vector2(0.915, 0.915)
+texture = ExtResource("1_k7i3s")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1838546737]
+position = Vector2(1.6, 0)
+scale = Vector2(0.985, 0.985)
+polygon = PackedVector2Array(70, 0, -68, -80, -68, 79)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1362812201]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1333293093]
+shape = SubResource("CircleShape2D_n20bo")
+
+[node name="FallEffect" type="AudioStreamPlayer2D" parent="." unique_id=537314908]
+unique_name_in_owner = true
+stream = ExtResource("3_r0taa")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://kppnu4x3xamq"]
+
+[ext_resource type="Script" uid="uid://cltle5uv12nig" path="res://scripts/fim.gd" id="1_41sjn"]
+[ext_resource type="Texture2D" uid="uid://16tamq25d1pi" path="res://assets/ui/fim.png" id="1_jx0vv"]
+[ext_resource type="Texture2D" uid="uid://dnubxr4rxpip3" path="res://assets/ui/feedback.svg" id="2_41sjn"]
+[ext_resource type="Texture2D" uid="uid://b2ybdbvcxkphq" path="res://assets/ui/home.svg" id="3_s40w7"]
+[ext_resource type="Texture2D" uid="uid://bnaok2xjinrcc" path="res://assets/ui/reload_button_fim.svg" id="4_s2bxv"]
+[ext_resource type="Script" uid="uid://11eslfku1rno" path="res://scripts/button.gd" id="4_s40w7"]
+
+[node name="Control" type="Control" unique_id=706081201 node_paths=PackedStringArray("feedbackButton", "reloadButton", "homeButton")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1080.0
+offset_bottom = 1920.0
+mouse_filter = 2
+script = ExtResource("1_41sjn")
+feedbackButton = NodePath("feedback")
+reloadButton = NodePath("Control/Reload")
+homeButton = NodePath("Control/Home")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=53155468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.101960786, 0.10980392, 0.18039216, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="popup" type="TextureRect" parent="." unique_id=809993327]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.01751709
+offset_top = -110.0
+offset_right = -0.01751709
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.285, 2.285)
+texture = ExtResource("1_jx0vv")
+expand_mode = 5
+stretch_mode = 3
+
+[node name="feedback" type="Button" parent="." unique_id=1145741292]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = 210.0
+offset_right = 143.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.195, 2.195)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("2_41sjn")
+flat = true
+icon_alignment = 1
+script = ExtResource("4_s40w7")
+hover_scale = Vector2(2.5, 2.5)
+
+[node name="Control" type="Control" parent="." unique_id=1881780190]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 108.98248
+offset_top = 447.0
+offset_right = 148.98248
+offset_bottom = 487.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Home" type="Button" parent="Control" unique_id=1480266489]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 4.0
+offset_right = 189.0
+offset_bottom = 146.0
+scale = Vector2(2.5, 2.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("3_s40w7")
+flat = true
+script = ExtResource("4_s40w7")
+hover_scale = Vector2(3, 3)
+
+[node name="Reload" type="Button" parent="Control" unique_id=101420828]
+layout_mode = 0
+offset_left = -403.0
+offset_top = 4.0
+offset_right = -261.0
+offset_bottom = 146.0
+scale = Vector2(2.5, 2.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("4_s2bxv")
+flat = true
+script = ExtResource("4_s40w7")
+hover_scale = Vector2(3, 3)
+
+[connection signal="pressed" from="feedback" to="." method="_on_feedback_pressed"]
+[connection signal="pressed" from="Control/Home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="Control/Reload" to="." method="_on_reload_pressed"]

@@ -1,0 +1,147 @@
+[gd_scene format=4 uid="uid://bghjlb3blhg5o"]
+
+[ext_resource type="PackedScene" uid="uid://6ya6q8t6bir" path="res://fases/ui.tscn" id="1_ddsc5"]
+[ext_resource type="Texture2D" uid="uid://bck8l67ooacuu" path="res://assets/corredores.png" id="1_dvxck"]
+[ext_resource type="Script" uid="uid://bn2i07pcgf1bq" path="res://scripts/contolador_inatividade.gd" id="1_loawi"]
+[ext_resource type="Texture2D" uid="uid://c6abpn6aqhnkt" path="res://assets/tilemap_1.png" id="1_ngm4n"]
+[ext_resource type="Texture2D" uid="uid://c3xfn8qu2n0ou" path="res://assets/corners.png" id="2_dvxck"]
+[ext_resource type="PackedScene" uid="uid://bckajpxh04oae" path="res://objects/triangle_hole.tscn" id="5_8olde"]
+[ext_resource type="PackedScene" uid="uid://bc4liwcmqpmit" path="res://objects/triangle.tscn" id="6_8olde"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ddsc5"]
+texture = ExtResource("1_dvxck")
+separation = Vector2i(24, 0)
+texture_region_size = Vector2i(170, 170)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1do6h"]
+texture = ExtResource("1_ngm4n")
+texture_region_size = Vector2i(170, 170)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1d0n2"]
+texture = ExtResource("2_dvxck")
+margins = Vector2i(43, 52)
+texture_region_size = Vector2i(170, 192)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_8olde"]
+tile_size = Vector2i(170, 170)
+sources/3 = SubResource("TileSetAtlasSource_1do6h")
+sources/6 = SubResource("TileSetAtlasSource_1d0n2")
+sources/1 = SubResource("TileSetAtlasSource_ddsc5")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ddsc5"]
+size = Vector2(742, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1do6h"]
+size = Vector2(184.00003, 182.99995)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lafrb"]
+size = Vector2(459.79163, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8olde"]
+size = Vector2(64.98239, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7bh3"]
+size = Vector2(442.3275, 88)
+
+[node name="Fase2" type="Node2D" unique_id=1255750620]
+script = ExtResource("1_loawi")
+
+[node name="Control" parent="." unique_id=706081201 instance=ExtResource("1_ddsc5")]
+next_fase_name = "fase3"
+number_fase = "2"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1363069294]
+position = Vector2(455, 960)
+tile_map_data = PackedByteArray("AAABAP7/AwACAAEAAAAAAP7/AwABAAAAAAD///7/AwAAAAEAAAABAP//AwACAAEAAAABAAAAAwACAAIAAAAAAP//AwABAAEAAAD/////AwAAAAEAAAD//wAAAwAAAAIAAAAAAAAAAwABAAIAAAD///3/BgACAAAAAAABAP3/BgADAAAAAAA=")
+tile_set = SubResource("TileSet_8olde")
+
+[node name="limites" type="StaticBody2D" parent="." unique_id=265556008]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="limites" unique_id=655520434]
+position = Vector2(538, 1161)
+shape = SubResource("RectangleShape2D_ddsc5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="limites" unique_id=275750090]
+position = Vector2(253, 789)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ddsc5")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="limites" unique_id=1053993323]
+position = Vector2(540.5, 534)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_1do6h")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="limites" unique_id=1968239567]
+position = Vector2(825, 801)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ddsc5")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="limites" unique_id=826599760]
+position = Vector2(393.00003, 466)
+rotation = 0.5235988
+shape = SubResource("RectangleShape2D_lafrb")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="limites" unique_id=499182542]
+position = Vector2(284, 437.00003)
+rotation = -2.268928
+shape = SubResource("RectangleShape2D_8olde")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="limites" unique_id=1852492027]
+position = Vector2(789, 433.00006)
+rotation = 2.268928
+shape = SubResource("RectangleShape2D_8olde")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="limites" unique_id=542712779]
+position = Vector2(709, 453)
+rotation = -0.5235988
+shape = SubResource("RectangleShape2D_y7bh3")
+
+[node name="TriangleHole" parent="." unique_id=452966047 instance=ExtResource("5_8olde")]
+position = Vector2(739, 572)
+
+[node name="Triangle" parent="." unique_id=2096486172 instance=ExtResource("6_8olde")]
+position = Vector2(371, 549)
+corrigir = true
+
+[node name="TimerInatividade" type="Timer" parent="." unique_id=1443775326]
+unique_name_in_owner = true
+wait_time = 8.0
+one_shot = true
+autostart = true
+
+[connection signal="stop" from="." to="Triangle" method="_stop"]
+[connection signal="timeout" from="." to="Triangle" method="_timeout"]
+[connection signal="_on_piece_entered" from="TriangleHole" to="Control" method="_on_triangle_hole__on_piece_entered"]
+[connection signal="timeout" from="TimerInatividade" to="." method="_on_timer_inatividade_timeout"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d0lswvsbjj7f0"]
+
+[ext_resource type="Script" uid="uid://tibanhs4u3xo" path="res://scripts/piece.gd" id="1_mfn3h"]
+[ext_resource type="Texture2D" uid="uid://6b3rxww70ybw" path="res://assets/diamond.svg" id="1_nqaun"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nqaun"]
+radius = 124.036285
+
+[node name="Diamond" type="RigidBody2D" unique_id=1364387647]
+collision_layer = 2
+collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_mfn3h")
+tipo_peca = "losango"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1089332695]
+texture = ExtResource("1_nqaun")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1263358453]
+polygon = PackedVector2Array(0, -80, 93, 0, 0, 80, -93, 0)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=484255481]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1076042344]
+shape = SubResource("CircleShape2D_nqaun")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

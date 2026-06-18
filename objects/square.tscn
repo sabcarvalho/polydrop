@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://detwbbgywn5pd"]
+
+[ext_resource type="Texture2D" uid="uid://p82b7m0atpp" path="res://assets/square.svg" id="1_2eeqm"]
+[ext_resource type="Script" uid="uid://tibanhs4u3xo" path="res://scripts/piece.gd" id="1_ss10m"]
+[ext_resource type="AudioStream" uid="uid://if48juey1x67" path="res://assets/fall.wav" id="3_txckx"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ss10m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5epwn"]
+size = Vector2(156, 156)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ss10m"]
+radius = 147.27525
+
+[node name="Square" type="RigidBody2D" unique_id=689974815]
+collision_mask = 3
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_ss10m")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_ss10m")
+tipo_peca = "quadrado"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1617925899]
+scale = Vector2(0.975, 0.975)
+texture = ExtResource("1_2eeqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1801520231]
+shape = SubResource("RectangleShape2D_5epwn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=868851446]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1691561330]
+shape = SubResource("CircleShape2D_ss10m")
+
+[node name="FallEffect" type="AudioStreamPlayer2D" parent="." unique_id=1659776879]
+unique_name_in_owner = true
+stream = ExtResource("3_txckx")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

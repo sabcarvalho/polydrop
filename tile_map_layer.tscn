@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b54f3jkxcv3yx"]
+
+[ext_resource type="Texture2D" uid="uid://c6abpn6aqhnkt" path="res://assets/tilemap_1.png" id="1_vqaso"]
+[ext_resource type="Texture2D" uid="uid://c3xfn8qu2n0ou" path="res://assets/corners.png" id="2_uuaxm"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kk3ma"]
+texture = ExtResource("1_vqaso")
+texture_region_size = Vector2i(170, 170)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nrnbx"]
+texture = ExtResource("2_uuaxm")
+margins = Vector2i(43, 52)
+texture_region_size = Vector2i(170, 192)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_iqepy"]
+tile_size = Vector2i(170, 170)
+sources/3 = SubResource("TileSetAtlasSource_kk3ma")
+sources/6 = SubResource("TileSetAtlasSource_nrnbx")
+
+[node name="TileMapLayer" type="TileMapLayer" unique_id=143649176]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 253, 255, 6, 0, 1, 0, 0, 0, 0, 0, 0, 0, 254, 255, 3, 0, 2, 0, 1, 0, 0, 0, 0, 0, 255, 255, 3, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 6, 0, 1, 0, 1, 0, 0, 0)
+tile_set = SubResource("TileSet_iqepy")

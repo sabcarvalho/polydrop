@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cpul2bxql2yn3"]
+
+[ext_resource type="Script" uid="uid://q3nps5r33xe6" path="res://scripts/hole.gd" id="1_sd5bs"]
+[ext_resource type="Texture2D" uid="uid://d0ypaf6c7h8eg" path="res://assets/square_shadow.svg" id="2_2xomq"]
+[ext_resource type="AudioStream" uid="uid://8p8un5h4r3sf" path="res://assets/coin.wav" id="3_2xomq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvru4"]
+size = Vector2(60.25, 55.25)
+
+[node name="SquareHole" type="Area2D" unique_id=1409078471]
+collision_layer = 0
+script = ExtResource("1_sd5bs")
+tipo_peca = "quadrado"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=8848055]
+texture = ExtResource("2_2xomq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=439385818]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_fvru4")
+
+[node name="CatchEffect" type="AudioStreamPlayer2D" parent="." unique_id=1111458557]
+unique_name_in_owner = true
+stream = ExtResource("3_2xomq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

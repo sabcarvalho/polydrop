@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://bfari6rtf5hec"]
+
+[ext_resource type="Texture2D" uid="uid://5uruh8s6rqpl" path="res://assets/ui/popup.png" id="1_7wdm7"]
+[ext_resource type="Script" uid="uid://bk5d502yq2pid" path="res://scripts/help.gd" id="1_syns2"]
+[ext_resource type="Texture2D" uid="uid://bvbyxqekd214g" path="res://assets/triangle.svg" id="2_aqaqq"]
+[ext_resource type="Texture2D" uid="uid://cy6s87vehjuyx" path="res://assets/ui/Hand-OneFinger.svg" id="3_hgnam"]
+[ext_resource type="Texture2D" uid="uid://rcb4mhtxf2rl" path="res://assets/ui/Hand-OneFinger-Tap.svg" id="4_2ky2c"]
+[ext_resource type="Texture2D" uid="uid://3a8kj3yn0gv8" path="res://assets/ui/Hand-OneFinger-Scroll-Down.svg" id="5_syns2"]
+[ext_resource type="Texture2D" uid="uid://bivy6237lgoho" path="res://assets/ui/ok_button.svg" id="6_2ky2c"]
+[ext_resource type="Script" uid="uid://11eslfku1rno" path="res://scripts/button.gd" id="8_tjxj1"]
+
+[sub_resource type="Animation" id="Animation_aqaqq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/tap:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/scroll:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/point:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control/triangle:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Control/triangle:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-39, -311)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Control/point:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(206.00003, -38.99994)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Control/scroll:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-51, -290.00006)]
+}
+
+[sub_resource type="Animation" id="Animation_8vi80"]
+resource_name = "help"
+length = 3.4666667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/point:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/tap:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2666667, 1.7666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/scroll:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.7666667, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control/triangle:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Control/triangle:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.96666664, 1.6666666, 2.2666667, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-39, -311), Vector2(-39, -311), Vector2(-39, -311), Vector2(-39, -242), Vector2(-39, 21)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Control/scroll:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(1.6666666, 2.2666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-51, -290.00006), Vector2(-51, -213.00006)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Control/point:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.2666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(206.00003, -38.99994), Vector2(-50.99994, -292)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hgnam"]
+_data = {
+&"RESET": SubResource("Animation_aqaqq"),
+&"help": SubResource("Animation_8vi80")
+}
+
+[node name="HelpPopUp" type="CanvasLayer" unique_id=805639995 node_paths=PackedStringArray("anim")]
+script = ExtResource("1_syns2")
+anim = NodePath("HelpPopUp/AnimationPlayer")
+
+[node name="HelpPopUp" type="Control" parent="." unique_id=1405432360]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HelpPopUp" unique_id=1036847953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.28627452)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HelpPopUp" unique_id=1695471772]
+libraries/ = SubResource("AnimationLibrary_hgnam")
+
+[node name="popup" type="TextureRect" parent="HelpPopUp" unique_id=1831319322]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.285, 2.285)
+texture = ExtResource("1_7wdm7")
+expand_mode = 5
+stretch_mode = 3
+
+[node name="Control" type="Control" parent="HelpPopUp" unique_id=1508866157]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="triangle" type="TextureRect" parent="HelpPopUp/Control" unique_id=1674872370]
+layout_mode = 0
+offset_left = -39.0
+offset_top = -311.0
+offset_right = 103.0
+offset_bottom = -147.99902
+texture = ExtResource("2_aqaqq")
+
+[node name="point" type="TextureRect" parent="HelpPopUp/Control" unique_id=1920560414]
+layout_mode = 0
+offset_left = 206.00003
+offset_top = -38.99994
+offset_right = 428.00043
+offset_bottom = 183.00055
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_hgnam")
+
+[node name="tap" type="TextureRect" parent="HelpPopUp/Control" unique_id=229202133]
+layout_mode = 0
+offset_left = -51.00003
+offset_top = -292.99994
+offset_right = 171.0
+offset_bottom = -70.99994
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_2ky2c")
+
+[node name="scroll" type="TextureRect" parent="HelpPopUp/Control" unique_id=763877798]
+layout_mode = 0
+offset_left = -51.0
+offset_top = -290.00006
+offset_right = 171.0
+offset_bottom = -68.00006
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_syns2")
+
+[node name="Button" type="Button" parent="HelpPopUp" unique_id=581961061]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = 559.0
+offset_right = 103.0
+offset_bottom = 653.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.355, 2.355)
+icon = ExtResource("6_2ky2c")
+flat = true
+icon_alignment = 1
+script = ExtResource("8_tjxj1")
+hover_scale = Vector2(3, 3)
+press_scale = Vector2(2.35, 2.35)
+
+[connection signal="pressed" from="HelpPopUp/Button" to="." method="_on_button_pressed"]

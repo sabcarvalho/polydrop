@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://pxxwkn0coav7"]
+
+[ext_resource type="Texture2D" uid="uid://c6abpn6aqhnkt" path="res://assets/tilemap_1.png" id="1_4hy44"]
+[ext_resource type="Script" uid="uid://306h3kh877mh" path="res://scripts/start.gd" id="1_dwrpx"]
+[ext_resource type="Script" uid="uid://dbpvlxt6m5ijs" path="res://scripts/next_fase.gd" id="1_ecwwl"]
+[ext_resource type="Texture2D" uid="uid://ditcperdkx3nm" path="res://assets/play_button.svg" id="2_nrnbx"]
+[ext_resource type="Texture2D" uid="uid://c3xfn8qu2n0ou" path="res://assets/corners.png" id="2_ytr4m"]
+[ext_resource type="Script" uid="uid://11eslfku1rno" path="res://scripts/button.gd" id="3_nrnbx"]
+[ext_resource type="Texture2D" uid="uid://d2vfnjh7xhfxg" path="res://assets/ui/vol_on.svg" id="5_dwrpx"]
+[ext_resource type="Texture2D" uid="uid://1uh7xigojrq3" path="res://assets/ui/title_dark.svg" id="5_iqepy"]
+[ext_resource type="Texture2D" uid="uid://cpxsh8jj4s4aq" path="res://assets/ui/vol_off.svg" id="6_g7jxm"]
+[ext_resource type="Texture2D" uid="uid://ct7pjh8ums1oy" path="res://assets/ui/title.svg" id="6_h1wq0"]
+[ext_resource type="PackedScene" uid="uid://bc4liwcmqpmit" path="res://objects/triangle.tscn" id="7_ecwwl"]
+[ext_resource type="PackedScene" uid="uid://bckajpxh04oae" path="res://objects/triangle_hole.tscn" id="11_dwrpx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g7jxm"]
+font_size = 44
+font_color = Color(0.29411766, 0.27450982, 0.34117648, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nrnbx"]
+texture = ExtResource("1_4hy44")
+texture_region_size = Vector2i(170, 170)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iqepy"]
+texture = ExtResource("2_ytr4m")
+margins = Vector2i(43, 52)
+texture_region_size = Vector2i(170, 192)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_iqepy"]
+tile_size = Vector2i(170, 170)
+sources/3 = SubResource("TileSetAtlasSource_nrnbx")
+sources/6 = SubResource("TileSetAtlasSource_iqepy")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1wq0"]
+size = Vector2(97, 745.75)
+
+[node name="menu" type="Node2D" unique_id=604261247]
+script = ExtResource("1_dwrpx")
+
+[node name="Control" type="Control" parent="." unique_id=608307050 node_paths=PackedStringArray("button", "title_bright")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1080.0
+offset_bottom = 1920.0
+mouse_filter = 2
+script = ExtResource("1_ecwwl")
+button = NodePath("Play")
+next_fase_name = "fase1"
+title_bright = NodePath("Title")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=401850542]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.101960786, 0.10980392, 0.18039216, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Play" type="Button" parent="Control" unique_id=989635635]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 377.0
+offset_top = 885.0
+offset_right = 660.0
+offset_bottom = 1177.0
+icon = ExtResource("2_nrnbx")
+flat = true
+script = ExtResource("3_nrnbx")
+hover_scale = Vector2(1.1, 1.1)
+
+[node name="Volume" type="TextureButton" parent="Control" unique_id=1907980172]
+layout_mode = 0
+offset_left = 888.0
+offset_top = 64.0
+offset_right = 1143.0
+offset_bottom = 302.0
+scale = Vector2(0.5, 0.5)
+toggle_mode = true
+texture_normal = ExtResource("5_dwrpx")
+texture_pressed = ExtResource("6_g7jxm")
+
+[node name="TitleDark" type="Sprite2D" parent="Control" unique_id=899144456]
+position = Vector2(512, 1032)
+scale = Vector2(3, 3)
+texture = ExtResource("5_iqepy")
+
+[node name="Title" type="Sprite2D" parent="Control" unique_id=96898323]
+visible = false
+position = Vector2(512, 1032)
+scale = Vector2(3, 3)
+texture = ExtResource("6_h1wq0")
+
+[node name="Label" type="Label" parent="Control" unique_id=1352156839]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -92.0
+offset_right = 250.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Sabrina Carvalho - 2026"
+label_settings = SubResource("LabelSettings_g7jxm")
+
+[node name="limites" type="StaticBody2D" parent="." unique_id=920292503]
+collision_layer = 2
+
+[node name="TileMapLayer" type="TileMapLayer" parent="limites" unique_id=1822536]
+position = Vector2(455, 960)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 253, 255, 6, 0, 1, 0, 0, 0, 0, 0, 0, 0, 254, 255, 3, 0, 2, 0, 1, 0, 0, 0, 0, 0, 255, 255, 3, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 6, 0, 1, 0, 1, 0, 0, 0)
+tile_set = SubResource("TileSet_iqepy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="limites" unique_id=1009511676]
+position = Vector2(420, 795)
+shape = SubResource("RectangleShape2D_h1wq0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="limites" unique_id=1032780056]
+position = Vector2(590.00006, 1108)
+rotation = 1.0471976
+shape = SubResource("RectangleShape2D_h1wq0")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="limites" unique_id=1081888819]
+position = Vector2(618.99994, 498)
+rotation = -1.0471977
+shape = SubResource("RectangleShape2D_h1wq0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="limites" unique_id=1652998126]
+position = Vector2(667, 784)
+shape = SubResource("RectangleShape2D_h1wq0")
+
+[node name="TriangleHole" parent="." unique_id=452966047 instance=ExtResource("11_dwrpx")]
+position = Vector2(510.99997, 1008)
+rotation = 4.1887903
+
+[node name="Triangle" parent="." unique_id=2096486172 instance=ExtResource("7_ecwwl")]
+unique_name_in_owner = true
+position = Vector2(540, 555)
+
+[connection signal="pressed" from="Control/Play" to="Control" method="_on_play_pressed"]
+[connection signal="pressed" from="Control/Volume" to="." method="_on_volume_pressed"]
+[connection signal="toggled" from="Control/Volume" to="." method="_on_volume_toggled"]
+[connection signal="_on_piece_entered" from="TriangleHole" to="Control" method="_on_triangle_hole__on_piece_entered"]

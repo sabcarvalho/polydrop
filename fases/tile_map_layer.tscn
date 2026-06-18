@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dy4n0btmcx2vl"]
+
+[ext_resource type="Texture2D" uid="uid://di60p447gu670" path="res://assets/laterais_losango.png" id="1_jsjaf"]
+[ext_resource type="Texture2D" uid="uid://bck8l67ooacuu" path="res://assets/corredores.png" id="1_lsswr"]
+[ext_resource type="Texture2D" uid="uid://c6abpn6aqhnkt" path="res://assets/tilemap_1.png" id="2_jsjaf"]
+[ext_resource type="Texture2D" uid="uid://ci57ebk5j0dyo" path="res://assets/laterais.png" id="3_i0k4k"]
+[ext_resource type="Texture2D" uid="uid://c3xfn8qu2n0ou" path="res://assets/corners.png" id="4_7ev5t"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i0k4k"]
+texture = ExtResource("1_jsjaf")
+margins = Vector2i(17, 57)
+separation = Vector2i(41, 20)
+texture_region_size = Vector2i(170, 170)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_of1ew"]
+texture = ExtResource("1_lsswr")
+separation = Vector2i(24, 0)
+texture_region_size = Vector2i(170, 170)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b5vju"]
+texture = ExtResource("2_jsjaf")
+texture_region_size = Vector2i(170, 170)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v6nee"]
+texture = ExtResource("3_i0k4k")
+margins = Vector2i(9, 57)
+separation = Vector2i(20, 13)
+texture_region_size = Vector2i(170, 170)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_841bl"]
+texture = ExtResource("4_7ev5t")
+margins = Vector2i(43, 52)
+texture_region_size = Vector2i(170, 192)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_c7p2n"]
+tile_size = Vector2i(170, 170)
+sources/3 = SubResource("TileSetAtlasSource_b5vju")
+sources/6 = SubResource("TileSetAtlasSource_841bl")
+sources/1 = SubResource("TileSetAtlasSource_of1ew")
+sources/5 = SubResource("TileSetAtlasSource_v6nee")
+sources/0 = SubResource("TileSetAtlasSource_i0k4k")
+
+[node name="TileMapLayer" type="TileMapLayer" unique_id=1537358791]
+tile_set = SubResource("TileSet_c7p2n")

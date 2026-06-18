@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ki16yo4kc36l"]
+
+[ext_resource type="Script" uid="uid://q3nps5r33xe6" path="res://scripts/hole.gd" id="1_yvh4a"]
+[ext_resource type="Texture2D" uid="uid://32p0ihankaw1" path="res://assets/diamond_shadow.svg" id="2_m2bpm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvru4"]
+size = Vector2(33.125, 22.625)
+
+[node name="DiamondHole" type="Area2D" unique_id=1409078471]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_yvh4a")
+tipo_peca = "losango"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=8848055]
+texture = ExtResource("2_m2bpm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=439385818]
+position = Vector2(46, -1)
+shape = SubResource("RectangleShape2D_fvru4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

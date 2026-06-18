@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bgvyb7hya1ssw"]
+
+[ext_resource type="AudioStream" uid="uid://dnpocluueqe4j" path="res://assets/musica.mp3" id="1_m0v4r"]
+
+[node name="MusicaFundo" type="AudioStreamPlayer2D" unique_id=485519425]
+stream = ExtResource("1_m0v4r")
+volume_db = 1.5
+autoplay = true

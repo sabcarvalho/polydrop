@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bckajpxh04oae"]
+
+[ext_resource type="Script" uid="uid://q3nps5r33xe6" path="res://scripts/hole.gd" id="1_pc5nj"]
+[ext_resource type="Texture2D" uid="uid://cko8gcie50qdl" path="res://assets/triangle_shadow.svg" id="2_r6fiy"]
+[ext_resource type="AudioStream" uid="uid://8p8un5h4r3sf" path="res://assets/coin.wav" id="3_16ntu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ytr4m"]
+size = Vector2(33.75, 32)
+
+[node name="TriangleHole" type="Area2D" unique_id=452966047]
+rotation = 1.0471976
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_pc5nj")
+tipo_peca = "triangulo"
+
+[node name="TriangleShadow" type="Sprite2D" parent="." unique_id=422040143]
+texture = ExtResource("2_r6fiy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1489797729]
+position = Vector2(-49.291653, -44.62435)
+shape = SubResource("RectangleShape2D_ytr4m")
+
+[node name="CatchEffect" type="AudioStreamPlayer2D" parent="." unique_id=1719125666]
+unique_name_in_owner = true
+stream = ExtResource("3_16ntu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

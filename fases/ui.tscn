@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://6ya6q8t6bir"]
+
+[ext_resource type="Script" uid="uid://dbpvlxt6m5ijs" path="res://scripts/next_fase.gd" id="1_m63nf"]
+[ext_resource type="Texture2D" uid="uid://cl2tmys4hdsel" path="res://assets/ui/reload.svg" id="2_eavv2"]
+[ext_resource type="Script" uid="uid://11eslfku1rno" path="res://scripts/button.gd" id="3_aqmyg"]
+[ext_resource type="Texture2D" uid="uid://byqbqls2ugfnv" path="res://assets/ui/help.svg" id="3_wwsvw"]
+[ext_resource type="PackedScene" uid="uid://bfari6rtf5hec" path="res://fases/help_popup.tscn" id="4_eavv2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m63nf"]
+font_size = 80
+
+[node name="Control" type="Control" unique_id=706081201 node_paths=PackedStringArray("faseLabel", "help")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1080.0
+offset_bottom = 1920.0
+mouse_filter = 2
+script = ExtResource("1_m63nf")
+next_fase_name = "fase2"
+number_of_holes = 1
+faseLabel = NodePath("FaseLabel")
+help = NodePath("HelpPopUp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=53155468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.101960786, 0.10980392, 0.18039216, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Reload" type="Button" parent="." unique_id=421419977]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 246.0
+offset_bottom = 279.0
+scale = Vector2(0.5, 0.5)
+icon = ExtResource("2_eavv2")
+flat = true
+script = ExtResource("3_aqmyg")
+hover_scale = Vector2(0.6, 0.6)
+
+[node name="Help" type="Button" parent="." unique_id=926402238]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 64.0
+offset_right = 1045.0
+offset_bottom = 293.0
+scale = Vector2(0.5, 0.5)
+icon = ExtResource("3_wwsvw")
+flat = true
+script = ExtResource("3_aqmyg")
+hover_scale = Vector2(0.6, 0.6)
+
+[node name="FaseLabel" type="Label" parent="." unique_id=1282993623]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = 697.0
+offset_right = 137.0
+offset_bottom = 841.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "FASE"
+label_settings = SubResource("LabelSettings_m63nf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HelpPopUp" parent="." unique_id=1405432360 instance=ExtResource("4_eavv2")]
+visible = false
+
+[node name="TimerInatividade" type="Timer" parent="." unique_id=1586711757]
+wait_time = 8.0
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="Reload" to="." method="_on_reload_pressed"]
+[connection signal="pressed" from="Help" to="." method="_on_help_pressed"]
