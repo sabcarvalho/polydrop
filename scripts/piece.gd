@@ -119,7 +119,7 @@ func _input(event):
 	# DETECTA QUANDO O JOGADOR SOLTA O MOUSE OU O DEDO
 	if (event is InputEventMouseButton and not event.pressed) or (event is InputEventScreenTouch and not event.pressed):
 		esta_arrastando = false
-		if Global.audio_ligado:
+		if Global.efeitos_ligado:
 			effect.play(0.8) 
 		# CORREÇÃO DEFINITIVA: Passamos event.position de forma universal para o cálculo.
 		# Isso elimina qualquer diferença de coordenadas globais que o navegador do PC cause.

@@ -11,7 +11,7 @@ signal _on_piece_entered
 func _on_body_entered(body: Node2D) -> void:
 	if body is Piece:
 		if body.tipo_peca == tipo_peca:
-			if Global.audio_ligado:
+			if Global.efeitos_ligado:
 				effect.play() 
 			body.disappear()
 			await get_tree().create_timer(0.5).timeout

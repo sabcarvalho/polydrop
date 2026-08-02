@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvf28x5ka3o0n"
-path="res://.godot/imported/index.png-917645f878b7eae3bd8162743181f2e0.ctex"
+uid="uid://b43tyljai1qv7"
+path="res://.godot/imported/voltar_button.svg-4ee1716ae908d8737755accc5bf354bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://builds/index.png"
-dest_files=["res://.godot/imported/index.png-917645f878b7eae3bd8162743181f2e0.ctex"]
+source_file="res://assets/ui/voltar_button.svg"
+dest_files=["res://.godot/imported/voltar_button.svg-4ee1716ae908d8737755accc5bf354bc.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

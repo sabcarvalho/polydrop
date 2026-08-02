@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c8lyoor5kwwg8"]
+
+[ext_resource type="Script" uid="uid://ddpvm0twvwbq8" path="res://scripts/configuracoes.gd" id="1_y5hsr"]
+[ext_resource type="Texture2D" uid="uid://f1u65dcgkai2" path="res://assets/ui/configuracoes.png" id="2_t6s2e"]
+[ext_resource type="Script" uid="uid://11eslfku1rno" path="res://scripts/button.gd" id="4_we3hr"]
+[ext_resource type="Texture2D" uid="uid://d2vfnjh7xhfxg" path="res://assets/ui/vol_on.svg" id="5_mhbrn"]
+[ext_resource type="Texture2D" uid="uid://b43tyljai1qv7" path="res://assets/ui/voltar_button.svg" id="5_y5hsr"]
+[ext_resource type="Texture2D" uid="uid://cpxsh8jj4s4aq" path="res://assets/ui/vol_off.svg" id="6_j7dyk"]
+
+[node name="ConfiguracoesPopup" type="CanvasLayer" unique_id=805639995 node_paths=PackedStringArray("musica", "efeitos")]
+script = ExtResource("1_y5hsr")
+musica = NodePath("Configuracoes/VolumeMusica")
+efeitos = NodePath("Configuracoes/VolumeEfeitos")
+
+[node name="Configuracoes" type="Control" parent="." unique_id=1405432360]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Configuracoes" unique_id=1036847953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.28627452)
+
+[node name="popup" type="TextureRect" parent="Configuracoes" unique_id=278894862]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.01751709
+offset_top = -109.99994
+offset_right = -0.01751709
+offset_bottom = -109.99994
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.285, 2.285)
+texture = ExtResource("2_t6s2e")
+expand_mode = 5
+stretch_mode = 3
+
+[node name="VolumeMusica" type="TextureButton" parent="Configuracoes" unique_id=953425752]
+layout_mode = 0
+offset_left = 737.0
+offset_top = 772.0
+offset_right = 992.0
+offset_bottom = 1010.0
+scale = Vector2(0.5, 0.5)
+toggle_mode = true
+texture_normal = ExtResource("5_mhbrn")
+texture_pressed = ExtResource("6_j7dyk")
+
+[node name="VolumeEfeitos" type="TextureButton" parent="Configuracoes" unique_id=738119108]
+layout_mode = 0
+offset_left = 737.0
+offset_top = 981.0
+offset_right = 992.0
+offset_bottom = 1219.0
+scale = Vector2(0.5, 0.5)
+toggle_mode = true
+texture_normal = ExtResource("5_mhbrn")
+texture_pressed = ExtResource("6_j7dyk")
+
+[node name="Button" type="Button" parent="Configuracoes" unique_id=581961061]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = 559.0
+offset_right = 103.0
+offset_bottom = 653.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.355, 2.355)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("5_y5hsr")
+flat = true
+icon_alignment = 1
+script = ExtResource("4_we3hr")
+hover_scale = Vector2(3, 3)
+press_scale = Vector2(2.35, 2.35)
+
+[connection signal="pressed" from="Configuracoes/VolumeMusica" to="." method="_on_volume_musica_pressed"]
+[connection signal="pressed" from="Configuracoes/VolumeEfeitos" to="." method="_on_volume_efeitos_pressed"]
+[connection signal="pressed" from="Configuracoes/Button" to="." method="_on_button_pressed"]

@@ -6,11 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://ditcperdkx3nm" path="res://assets/play_button.svg" id="2_nrnbx"]
 [ext_resource type="Texture2D" uid="uid://c3xfn8qu2n0ou" path="res://assets/corners.png" id="2_ytr4m"]
 [ext_resource type="Script" uid="uid://11eslfku1rno" path="res://scripts/button.gd" id="3_nrnbx"]
-[ext_resource type="Texture2D" uid="uid://d2vfnjh7xhfxg" path="res://assets/ui/vol_on.svg" id="5_dwrpx"]
+[ext_resource type="Texture2D" uid="uid://dv50it32ivtvg" path="res://assets/ui/config.svg" id="5_h1wq0"]
 [ext_resource type="Texture2D" uid="uid://1uh7xigojrq3" path="res://assets/ui/title_dark.svg" id="5_iqepy"]
-[ext_resource type="Texture2D" uid="uid://cpxsh8jj4s4aq" path="res://assets/ui/vol_off.svg" id="6_g7jxm"]
 [ext_resource type="Texture2D" uid="uid://ct7pjh8ums1oy" path="res://assets/ui/title.svg" id="6_h1wq0"]
 [ext_resource type="PackedScene" uid="uid://bc4liwcmqpmit" path="res://objects/triangle.tscn" id="7_ecwwl"]
+[ext_resource type="PackedScene" uid="uid://c8lyoor5kwwg8" path="res://fases/configuracoes.tscn" id="8_dwrpx"]
 [ext_resource type="PackedScene" uid="uid://bckajpxh04oae" path="res://objects/triangle_hole.tscn" id="11_dwrpx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g7jxm"]
@@ -60,8 +60,9 @@ sources/6 = SubResource("TileSetAtlasSource_iqepy")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1wq0"]
 size = Vector2(97, 745.75)
 
-[node name="menu" type="Node2D" unique_id=604261247]
+[node name="menu" type="Node2D" unique_id=604261247 node_paths=PackedStringArray("configs")]
 script = ExtResource("1_dwrpx")
+configs = NodePath("Control/ConfiguracoesPopup")
 
 [node name="Control" type="Control" parent="." unique_id=608307050 node_paths=PackedStringArray("button", "title_bright")]
 layout_mode = 3
@@ -99,7 +100,7 @@ flat = true
 script = ExtResource("3_nrnbx")
 hover_scale = Vector2(1.1, 1.1)
 
-[node name="Volume" type="TextureButton" parent="Control" unique_id=1907980172]
+[node name="Configuracoes" type="TextureButton" parent="Control" unique_id=1907980172]
 layout_mode = 0
 offset_left = 888.0
 offset_top = 64.0
@@ -107,8 +108,8 @@ offset_right = 1143.0
 offset_bottom = 302.0
 scale = Vector2(0.5, 0.5)
 toggle_mode = true
-texture_normal = ExtResource("5_dwrpx")
-texture_pressed = ExtResource("6_g7jxm")
+texture_normal = ExtResource("5_h1wq0")
+texture_pressed = ExtResource("5_h1wq0")
 
 [node name="TitleDark" type="Sprite2D" parent="Control" unique_id=899144456]
 position = Vector2(512, 1032)
@@ -137,6 +138,9 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "Sabrina Carvalho - 2026"
 label_settings = SubResource("LabelSettings_g7jxm")
+
+[node name="ConfiguracoesPopup" parent="Control" unique_id=805639995 instance=ExtResource("8_dwrpx")]
+visible = false
 
 [node name="limites" type="StaticBody2D" parent="." unique_id=920292503]
 collision_layer = 2
@@ -173,6 +177,5 @@ unique_name_in_owner = true
 position = Vector2(540, 555)
 
 [connection signal="pressed" from="Control/Play" to="Control" method="_on_play_pressed"]
-[connection signal="pressed" from="Control/Volume" to="." method="_on_volume_pressed"]
-[connection signal="toggled" from="Control/Volume" to="." method="_on_volume_toggled"]
+[connection signal="pressed" from="Control/Configuracoes" to="." method="_on_configuracoes_pressed"]
 [connection signal="_on_piece_entered" from="TriangleHole" to="Control" method="_on_triangle_hole__on_piece_entered"]

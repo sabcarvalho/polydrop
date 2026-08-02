@@ -1,3 +1,4 @@
 extends Node
 
-var audio_ligado = true
+var musica_ligada = true
+var efeitos_ligado = true
